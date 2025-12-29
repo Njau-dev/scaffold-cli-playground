@@ -1,0 +1,30 @@
+# fly.toml - Fly.io configuration for scaffold-cli playground
+
+app = "scaffold-cli-playground"
+primary_region = "iad" # Change to closest region: iad (US East), lhr (London), fra (Frankfurt), etc.
+
+[build]
+
+[http_service]
+  internal_port = 7681
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0 # Scale to zero when idle to save resources
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/"
+
+[vm]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256 # Minimal memory for CLI tool
+
+[[statics]]
+  guest_path = "/workspace"
+  url_prefix = "/files"
